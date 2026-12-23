@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eli's CyberHive | Threat Intelligence</title>
+    <link rel="stylesheet" href="/static/dashboard.css">
+    <script src="/static/dashboard.js" defer></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">
+    <span class="logo">⬡</span>
+    ELI'S CYBERHIVE
+</div>
+
+<p class="subtitle">HONEYPOT INTELLIGENCE SYSTEM</p>
+
+        <nav>
+            <a href="#overview">◈ Overview</a>
+            <a href="#analytics">◉ Threat Analytics</a>
+            <a href="#activity">≡ Event Activity</a>
+        </nav>
+
+        <div class="system-status">
+            <span class="pulse"></span>
+            <span id="connection-status">Connecting...</span>
+        </div>
+    </aside>
+
+    <main>
+
+        <header id="overview">
+            <div>
+                <p class="eyebrow">CYBERHIVE // SECURITY OPERATIONS</p>
+<h1>Threat Intelligence Center</h1>
+<p>Observe. Detect. Defend.</p>
+            </div>
+
+            <div id="clock"></div>
+        </header>
+
+        <section class="metrics">
+
+            <article class="metric">
+                <span>PAGE VISITS</span>
+                <h2 id="page_visits">{{ page_visits }}</h2>
+                <small>Recorded web traffic</small>
+            </article>
+
+            <article class="metric">
+                <span>LOGIN ATTEMPTS</span>
+                <h2 id="login_attempts">{{ login_attempts }}</h2>
+                <small>Authentication activity</small>
+            </article>
+
+            <article class="metric warning">
+                <span>SUSPICIOUS PATHS</span>
+                <h2 id="suspicious_paths">{{ suspicious_paths }}</h2>
+                <small>Potential reconnaissance</small>
+            </article>
+
+            <article class="metric danger">
+                <span>SECURITY ALERTS</span>
+                <h2 id="alerts">{{ alerts }}</h2>
+                <small>Detection rules triggered</small>
+            </article>
+
+        </section>
+<section class="panel radar-panel">
+
+    <div class="radar-display">
+
+        <div class="radar-grid"></div>
+        <div class="radar-sweep"></div>
+
+        <div class="radar-core">
+            ⬡
+        </div>
+
+    </div>
+
+    <div class="radar-info">
+
+        <p class="eyebrow">CYBERHIVE DETECTION ENGINE</p>
+
+        <h2>Live Threat Radar</h2>
+
+        <p id="radar-status">Connecting to API...</p>
+
+        <div class="radar-details">
+            <p>Latest Event</p>
+            <h3 id="radar-event">Waiting for data</h3>
+
+            <p>Source IP</p>
+            <h3 id="radar-ip">--</h3>
+
+            <p>Detection Time</p>
+            <h3 id="radar-time">--</h3>
+        </div>
+
+    </div>
+
+</section>
+
+        <section class="analytics" id="analytics">
+
+            <article class="panel">
+                <h2>Event Distribution</h2>
+                <div id="event-chart"></div>
+            </article>
+
+            <article class="panel">
+                <h2>Top Attempted Usernames</h2>
+                <div id="top-usernames"></div>
+            </article>
+
+            <article class="panel">
+                <h2>Source IP Activity</h2>
+                <div id="top-ips"></div>
+            </article>
+
+        </section>
+
+        <section class="panel activity" id="activity">
+
+            <h2>Live Security Events</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Timestamp</th>
+                        <th>Source IP</th>
+                        <th>Event Type</th>
+                        <th>Severity</th>
+                    </tr>
+                </thead>
+
+                <tbody id="event-feed"></tbody>
+            </table>
+
+        </section>
+
+        <footer>
+    ELI'S CYBERHIVE // V1.0 // OBSERVE. DETECT. DEFEND.
+</footer>
+
+    </main>
+<dialog id="investigation-panel">
+
+    <div class="investigation-header">
+        <div>
+            <p class="eyebrow">CYBERHIVE // INVESTIGATIONS</p>
+            <h2>Incident Investigation Center</h2>
+        </div>
+
+        <button id="close-investigation">✕</button>
+    </div>
+
+    <div class="investigation-target">
+        <p>Investigated Source IP</p>
+        <h2 id="investigation-ip">--</h2>
+        <span id="investigation-risk">--</span>
+    </div>
+
+    <p id="investigation-status" role="status"></p>
+
+    <div class="investigation-metrics">
+
+        <article>
+            <p>Total Events</p>
+            <h2 id="investigation-total">0</h2>
+        </article>
+
+        <article>
+            <p>Login Attempts</p>
+            <h2 id="investigation-logins">0</h2>
+        </article>
+
+        <article>
+            <p>Suspicious Paths</p>
+            <h2 id="investigation-paths">0</h2>
+        </article>
+
+        <article>
+            <p>Security Alerts</p>
+            <h2 id="investigation-alerts">0</h2>
+        </article>
+
+    </div>
+
+    <div class="investigation-section">
+        <h3>Activity Window</h3>
+        <p>First Seen</p>
+        <h4 id="investigation-first">--</h4>
+
+        <p>Last Seen</p>
+        <h4 id="investigation-last">--</h4>
+    </div>
+
+    <div class="investigation-section">
+        <h3>Attempted Usernames</h3>
+        <div id="investigation-users"></div>
+    </div>
+
+    <div class="investigation-section">
+        <h3>Security Event Timeline</h3>
+        <div id="investigation-history"></div>
+    </div>
+
+</dialog>
+</body>
+</html>
